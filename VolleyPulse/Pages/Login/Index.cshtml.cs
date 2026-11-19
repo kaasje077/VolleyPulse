@@ -1,4 +1,3 @@
-using Domain.DTO_s;
 using Domain.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -33,7 +32,6 @@ namespace UI.Pages.Login
                 return Page();
             }
             // Store member information in session or cookie as needed
-            // For example:
             HttpContext.Session.SetString("MemberId", member.id.ToString());
             HttpContext.Session.SetString("MemberRole", member.Role.ToString());
             return RedirectToPage("/Schedule/Index");

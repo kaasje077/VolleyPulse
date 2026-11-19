@@ -12,4 +12,9 @@
     <ProjectReference Include="..\Logic\Logic.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Pages\Event\Competition\" />
+    <Folder Include="Pages\Event\Practice\" />
+  </ItemGroup>
+
 </Project>

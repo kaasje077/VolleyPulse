@@ -17,6 +17,7 @@ namespace Logic
 
         public void MarkAttendance(Attendance attendance)
         {
+
             _repo.MarkAttendance(attendance);
         }
 

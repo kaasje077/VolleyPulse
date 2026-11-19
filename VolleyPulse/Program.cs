@@ -24,37 +24,13 @@ builder.Services.AddScoped<ITeamLogic, TeamLogic>();
 builder.Services.AddScoped<IMemberLogic, MemberLogic>();
 
 //DAL
-builder.Services.AddScoped<IEventRepository>(provider =>
-{
-    string connectionString =
-    builder.Configuration.GetConnectionString("DefaultConnection");
+string connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' ontbreekt.");
 
-    return new EventRepository(connectionString);
-});
-
-builder.Services.AddScoped<IAttendanceRepository>(provider =>
-{
-    string connectionString =
-    builder.Configuration.GetConnectionString("DefaultConnection");
-
-    return new AttendanceRepository(connectionString);
-});
-
-builder.Services.AddScoped<ITeamRepository>(provider =>
-{
-    string connectionString =
-    builder.Configuration.GetConnectionString("DefaultConnection");
-
-    return new TeamRepository(connectionString);
-});
-
-builder.Services.AddScoped<IMemberRepository>(provider =>
-{
-    string connectionString =
-    builder.Configuration.GetConnectionString("DefaultConnection");
-
-    return new MemberRepository(connectionString);
-});
+builder.Services.AddScoped<IEventRepository>(_ => new EventRepository(connectionString));
+builder.Services.AddScoped<IAttendanceRepository>(_ => new AttendanceRepository(connectionString));
+builder.Services.AddScoped<ITeamRepository>(_ => new TeamRepository(connectionString));
+builder.Services.AddScoped<IMemberRepository>(_ => new MemberRepository(connectionString));
 
 
 var app = builder.Build();
@@ -73,10 +49,10 @@ app.UseRouting();
 
 app.UseAuthorization();
 
+app.UseSession();
+
 app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
-
-app.UseSession();
 
 app.Run();
