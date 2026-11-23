@@ -1,9 +1,6 @@
 ﻿using Domain.DTO_s;
 using Domain.Interfaces;
 using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace DAL.Repo
 {

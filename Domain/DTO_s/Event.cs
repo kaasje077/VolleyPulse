@@ -11,6 +11,6 @@ namespace Domain.DTO_s
         public TimeSpan startTime { get; set; }
         public string location { get; set; } = string.Empty;
         public string? notes { get; set; }
-        public int AdminID { get; set; }
+        public int CoachID { get; set; }
     }
 }

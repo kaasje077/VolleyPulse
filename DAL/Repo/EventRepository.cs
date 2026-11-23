@@ -21,16 +21,16 @@ namespace DAL.Repo
             conn.Open();
 
             var cmd = new SqlCommand(
-                @"INSERT INTO Event ([date], startTime, location, notes, AdminID)
+                @"INSERT INTO Event ([date], startTime, location, notes, CoachID)
                 OUTPUT INSERTED.id
-                VALUES (@date, @startTime, @location, @notes, @AdminID)",
+                VALUES (@date, @startTime, @location, @notes, @CoachID)",
                 conn);
 
             cmd.Parameters.AddWithValue("@date", newEvent.date);
             cmd.Parameters.AddWithValue("@startTime", newEvent.startTime);
             cmd.Parameters.AddWithValue("@location", newEvent.location);
             cmd.Parameters.AddWithValue("@notes", (object?)newEvent.notes ?? DBNull.Value);
-            cmd.Parameters.AddWithValue("@AdminID", newEvent.AdminID);
+            cmd.Parameters.AddWithValue("@CoachID", newEvent.CoachID);
 
             int eventId = (int)cmd.ExecuteScalar();
 
@@ -73,7 +73,7 @@ namespace DAL.Repo
                     notes = reader["notes"] == DBNull.Value
                         ? null
                         : (string)reader["notes"],
-                    AdminID = (int)reader["AdminID"],
+                    CoachID = (int)reader["CoachID"],
 
                     EventID = (int)reader["id"],
                     endTime = (TimeSpan)reader["endTime"]
@@ -111,7 +111,7 @@ namespace DAL.Repo
                     notes = reader["notes"] == DBNull.Value
                         ? null
                         : (string)reader["notes"],
-                    AdminID = (int)reader["AdminID"],
+                    CoachID = (int)reader["CoachID"],
 
                     EventID = (int)reader["id"],
                     endTime = (TimeSpan)reader["endTime"]

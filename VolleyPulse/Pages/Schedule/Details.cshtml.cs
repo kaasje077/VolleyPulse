@@ -24,6 +24,11 @@ namespace UI.Pages.Schedule
         {
             Practice = _eventLogic.GetPracticeById(id);
 
+            if (Practice == null)
+            {
+                return NotFound();
+            }
+
             string role = HttpContext.Session.GetString("MemberRole");
 
             if (role != "Coach")

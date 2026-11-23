@@ -1,6 +1,7 @@
+using Domain.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Domain.Interfaces;
+using System.ComponentModel.DataAnnotations;
 
 namespace UI.Pages.Teams.Member.Coach
 {
@@ -13,16 +14,16 @@ namespace UI.Pages.Teams.Member.Coach
             _eventLogic = eventLogic;
         }
 
-        [BindProperty]
-        public DateTime date { get; set; }
+        [BindProperty, Required(ErrorMessage = "Date is required.")]
+        public DateTime? date { get; set; }
 
-        [BindProperty]
-        public TimeSpan startTime { get; set; }
+        [BindProperty, Required(ErrorMessage = "Start time is required.")]
+        public TimeSpan? startTime { get; set; }
 
-        [BindProperty]
-        public TimeSpan endTime { get; set; }
+        [BindProperty, Required(ErrorMessage = "End time is required.")]
+        public TimeSpan? endTime { get; set; }
 
-        [BindProperty]
+        [BindProperty, Required(ErrorMessage = "Location is required.")]
         public string location { get; set; } = string.Empty;
 
         [BindProperty]
@@ -37,14 +38,22 @@ namespace UI.Pages.Teams.Member.Coach
 
             var NewEvent = new Domain.DTO_s.Event
             {
-                date = date,
-                startTime = startTime,
+                date = date!.Value,
+                startTime = startTime!.Value,
                 location = location,
                 notes = notes,
-                AdminID = 2
+                CoachID = int.Parse(HttpContext.Session.GetString("MemberId")!)
             };
 
-            _eventLogic.CreatePractice(NewEvent, endTime);
+            try
+            {
+                _eventLogic.CreatePractice(NewEvent, endTime!.Value);
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError(string.Empty, ex.Message);
+                return Page();
+            }
 
             return RedirectToPage("/Schedule/Index");
         }

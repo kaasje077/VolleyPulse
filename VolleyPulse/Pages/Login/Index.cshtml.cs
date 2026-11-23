@@ -22,16 +22,16 @@ namespace UI.Pages.Login
         {
             if (string.IsNullOrEmpty(Email) || string.IsNullOrEmpty(Password))
             {
-                ModelState.AddModelError(string.Empty, "Email and Password are required.");
+                ErrorMessage = "Email and Password are required.";
                 return Page();
             }
             var member = _memberLogic.AuthenticateMember(Email, Password);
             if (member == null)
             {
-                ModelState.AddModelError(string.Empty, "Invalid email or password.");
+                ErrorMessage = "Invalid email or password.";
                 return Page();
             }
-            // Store member information in session or cookie as needed
+            // Store member information in session
             HttpContext.Session.SetString("MemberId", member.id.ToString());
             HttpContext.Session.SetString("MemberRole", member.Role.ToString());
             return RedirectToPage("/Schedule/Index");
