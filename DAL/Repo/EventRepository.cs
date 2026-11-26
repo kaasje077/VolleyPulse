@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.Data.SqlClient;
-using Domain.DTO_s;
-using Domain.Interfaces;
+using Logic.Models;
+using Logic.Interfaces;
 
 namespace DAL.Repo
 {

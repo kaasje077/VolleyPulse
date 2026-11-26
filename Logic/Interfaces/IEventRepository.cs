@@ -1,14 +1,15 @@
-﻿using Domain.DTO_s;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Logic.Models;
 
-namespace Domain.Interfaces
+namespace Logic.Interfaces
 {
-    public interface IEventLogic
+    public interface IEventRepository
     {
         void CreatePractice(Practice practice);
         List<Practice> GetAllPractices();
         Practice GetPracticeById(int eventId);
+
     }
 }

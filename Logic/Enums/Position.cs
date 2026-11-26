@@ -1,4 +1,4 @@
-﻿namespace Domain.Enums
+﻿namespace Logic.Enums
 {
     public enum Position
     {

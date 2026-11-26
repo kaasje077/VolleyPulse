@@ -1,6 +1,6 @@
 using DAL.Repo;
 using Logic;
-using Domain.Interfaces;
+using Logic.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 

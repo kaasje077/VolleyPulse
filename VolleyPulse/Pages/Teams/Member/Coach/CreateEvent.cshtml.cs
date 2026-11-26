@@ -1,5 +1,5 @@
-using Domain.DTO_s;
-using Domain.Interfaces;
+using Logic.Models;
+using Logic.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
@@ -40,7 +40,7 @@ namespace UI.Pages.Teams.Member.Coach
             }
 
             int memberId = int.Parse(HttpContext.Session.GetString("MemberId")!);
-            Domain.DTO_s.Coach? coach = _memberLogic.GetCoachByMemberId(memberId);
+            Logic.Models.Coach? coach = _memberLogic.GetCoachByMemberId(memberId);
 
             if (coach == null)
             {

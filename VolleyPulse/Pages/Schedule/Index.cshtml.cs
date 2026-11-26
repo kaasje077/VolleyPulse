@@ -1,7 +1,7 @@
-using Domain.Interfaces;
+using Logic.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Domain.DTO_s;
+using Logic.Models;
 using System.Globalization; //used for ISOWeek
 
 namespace UI.Pages.Schedule

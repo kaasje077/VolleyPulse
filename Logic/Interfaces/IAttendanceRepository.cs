@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using Domain.DTO_s;
-using Domain.Interfaces;
+using Logic.Models;
 
-namespace Domain.Interfaces
+namespace Logic.Interfaces
 {
-    public interface IAttendanceLogic
+    public interface IAttendanceRepository
     {
         public void MarkAttendance(Attendance attendance);
         public Attendance GetAttendanceByPlayerAndEvent(int playerId, int eventId);

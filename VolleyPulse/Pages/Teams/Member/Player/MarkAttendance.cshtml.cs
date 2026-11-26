@@ -1,8 +1,8 @@
-using Domain.DTO_s;
-using Domain.Interfaces;
+using Logic.Models;
+using Logic.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Domain.Enums;
+using Logic.Enums;
 
 namespace UI.Pages.Teams.Member.Player
 {
@@ -31,7 +31,7 @@ namespace UI.Pages.Teams.Member.Player
         {
             int memberId = int.Parse(HttpContext.Session.GetString("MemberId"));
 
-            Domain.DTO_s.Player player = _memberLogic.GetPlayerByMemberId(memberId);
+            Logic.Models.Player player = _memberLogic.GetPlayerByMemberId(memberId);
 
             Attendance attendance = new Attendance
             (
@@ -51,7 +51,7 @@ namespace UI.Pages.Teams.Member.Player
         {
             int memberId = int.Parse(HttpContext.Session.GetString("MemberId"));
 
-            Domain.DTO_s.Player player = _memberLogic.GetPlayerByMemberId(memberId);
+            Logic.Models.Player player = _memberLogic.GetPlayerByMemberId(memberId);
 
             Attendance attendance = new Attendance
             (

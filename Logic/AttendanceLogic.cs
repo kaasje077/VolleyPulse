@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using Domain.Interfaces;
-using Domain.DTO_s;
+using Logic.Interfaces;
+using Logic.Models;
 
 namespace Logic
 {

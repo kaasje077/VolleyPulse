@@ -1,5 +1,5 @@
-﻿using Domain.DTO_s;
-using Domain.Interfaces;
+﻿using Logic.Models;
+using Logic.Interfaces;
 using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;

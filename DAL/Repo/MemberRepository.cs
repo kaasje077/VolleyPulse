@@ -1,6 +1,6 @@
-﻿using Domain.DTO_s;
-using Domain.Enums;
-using Domain.Interfaces;
+﻿using Logic.Models;
+using Logic.Enums;
+using Logic.Interfaces;
 using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;

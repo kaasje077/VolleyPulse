@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Logic;
-using Domain.DTO_s;
+using Logic.Models;
 
 namespace UI.Pages.Teams.Member
 {

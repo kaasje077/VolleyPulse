@@ -1,4 +1,4 @@
-﻿namespace Domain.DTO_s
+﻿namespace Logic.Models
 {
     public abstract class Event
     {

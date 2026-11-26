@@ -1,4 +1,4 @@
-using Domain.Interfaces;
+using Logic.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -17,8 +17,8 @@ namespace UI.Pages.Schedule
             _attendanceLogic = attendanceLogic;
         }
 
-        public Domain.DTO_s.Practice Practice { get; private set; }
-        public Domain.DTO_s.Attendance Attendance { get; private set; }
+        public Logic.Models.Practice Practice { get; private set; }
+        public Logic.Models.Attendance Attendance { get; private set; }
 
         public IActionResult OnGet(int id)
         {

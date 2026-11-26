@@ -1,6 +1,6 @@
-﻿using Domain.Enums;
+﻿using Logic.Enums;
 
-namespace Domain.DTO_s
+namespace Logic.Models
 {
     public class Member
     {

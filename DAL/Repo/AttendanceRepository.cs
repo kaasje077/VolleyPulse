@@ -1,5 +1,5 @@
-﻿using Domain.DTO_s;
-using Domain.Interfaces;
+﻿using Logic.Models;
+using Logic.Interfaces;
 using Microsoft.Data.SqlClient;
 
 namespace DAL.Repo
@@ -51,7 +51,7 @@ namespace DAL.Repo
 
                     (int)reader["id"],
                     (DateTime)reader["timeStamp"],
-                    (Domain.Enums.Status)Convert.ToInt32(reader["status"]),
+                    (Logic.Enums.Status)Convert.ToInt32(reader["status"]),
                     (int)reader["PlayerID"],
                     (int)reader["EventID"]
                 );

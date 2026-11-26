@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using Domain.DTO_s;
+using Logic.Models;
 
-namespace Domain.Interfaces
+namespace Logic.Interfaces
 {
     public interface IMemberLogic
     {

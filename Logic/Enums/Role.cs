@@ -1,9 +1,9 @@
-﻿using Domain.DTO_s;
+﻿using Logic.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Domain.Enums
+namespace Logic.Enums
 {
     public enum Role
     {
