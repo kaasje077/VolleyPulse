@@ -15,7 +15,7 @@ namespace DAL.Repo
             _connectionString = connectionString;
         }
 
-        public void CreatePractice(Event newEvent, TimeSpan endTime)
+        public void CreatePractice(Practice practice)
         {
             using var conn = new SqlConnection(_connectionString);
             conn.Open();
@@ -26,11 +26,11 @@ namespace DAL.Repo
                 VALUES (@date, @startTime, @location, @notes, @CoachID)",
                 conn);
 
-            cmd.Parameters.AddWithValue("@date", newEvent.date);
-            cmd.Parameters.AddWithValue("@startTime", newEvent.startTime);
-            cmd.Parameters.AddWithValue("@location", newEvent.location);
-            cmd.Parameters.AddWithValue("@notes", (object?)newEvent.notes ?? DBNull.Value);
-            cmd.Parameters.AddWithValue("@CoachID", newEvent.CoachID);
+            cmd.Parameters.AddWithValue("@date", practice.date);
+            cmd.Parameters.AddWithValue("@startTime", practice.startTime);
+            cmd.Parameters.AddWithValue("@location", practice.location);
+            cmd.Parameters.AddWithValue("@notes", (object?)practice.notes ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@CoachID", practice.CoachID);
 
             int eventId = (int)cmd.ExecuteScalar();
 
@@ -40,7 +40,7 @@ namespace DAL.Repo
                 conn);
 
             practiceCmd.Parameters.AddWithValue("@EventID", eventId);
-            practiceCmd.Parameters.AddWithValue("@endTime", endTime);
+            practiceCmd.Parameters.AddWithValue("@endTime", practice.endTime);
 
             practiceCmd.ExecuteNonQuery();
         }
@@ -64,24 +64,21 @@ namespace DAL.Repo
 
             while (reader.Read())
             {
-                practices.Add(new Practice
-                {
-                    id = (int)reader["id"],
-                    date = (DateTime)reader["date"],
-                    startTime = (TimeSpan)reader["startTime"],
-                    location = (string)reader["location"],
-                    notes = reader["notes"] == DBNull.Value
+                practices.Add(new Practice(
+                    (int)reader["id"],
+                    (DateTime)reader["date"],
+                    (TimeSpan)reader["startTime"],
+                    (TimeSpan)reader["endTime"],
+                    (string)reader["location"],
+                    reader["notes"] == DBNull.Value
                         ? null
                         : (string)reader["notes"],
-                    CoachID = (int)reader["CoachID"],
-
-                    EventID = (int)reader["id"],
-                    endTime = (TimeSpan)reader["endTime"]
-                });
+                    (int)reader["CoachID"]));
             }
 
             return practices;
         }
+        
 
         public Practice GetPracticeById(int eventId)
         {
@@ -102,20 +99,16 @@ namespace DAL.Repo
 
             if (reader.Read())
             {
-                return new Practice
-                {
-                    id = (int)reader["id"],
-                    date = (DateTime)reader["date"],
-                    startTime = (TimeSpan)reader["startTime"],
-                    location = (string)reader["location"],
-                    notes = reader["notes"] == DBNull.Value
+                return new Practice(
+                    (int)reader["id"],
+                    (DateTime)reader["date"],
+                    (TimeSpan)reader["startTime"],
+                    (TimeSpan)reader["endTime"],
+                    (string)reader["location"],
+                    reader["notes"] == DBNull.Value
                         ? null
                         : (string)reader["notes"],
-                    CoachID = (int)reader["CoachID"],
-
-                    EventID = (int)reader["id"],
-                    endTime = (TimeSpan)reader["endTime"]
-                };
+                    (int)reader["CoachID"]);
             }
 
             return null;

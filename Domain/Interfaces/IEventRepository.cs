@@ -7,7 +7,7 @@ namespace Domain.Interfaces
 {
     public interface IEventRepository
     {
-        void CreatePractice(Event newEvent, TimeSpan endTime);
+        void CreatePractice(Practice practice);
         List<Practice> GetAllPractices();
         Practice GetPracticeById(int eventId);
 

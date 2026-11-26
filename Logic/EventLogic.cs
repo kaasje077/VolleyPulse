@@ -1,9 +1,6 @@
 ﻿using Domain.DTO_s;
 using Domain.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Xml.Linq;
+
 
 namespace Logic
 {
@@ -16,19 +13,16 @@ namespace Logic
             _repo = repo;
         }
 
-        public void CreatePractice(Event newEvent, TimeSpan endTime)
+        public void CreatePractice(Practice practice)
         {
-            if (endTime <= newEvent.startTime)
+            var errors = practice.GetErrors();
+
+            if (errors.Count > 0)
             {
-                throw new Exception("End time must be after start time.");
+                throw new Exception(string.Join(" ", errors));
             }
 
-            if (newEvent.date < DateTime.Today)
-            {
-                throw new Exception("Practice cannot be created in the past.");
-            }
-
-            _repo.CreatePractice(newEvent, endTime);
+            _repo.CreatePractice(practice);
         }
 
         public List<Practice> GetAllPractices()

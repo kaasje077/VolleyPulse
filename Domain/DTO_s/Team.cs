@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Domain.DTO_s
+﻿namespace Domain.DTO_s
 {
     public class Team
     {

@@ -9,5 +9,6 @@ namespace Domain.Interfaces
     {
         public Member AuthenticateMember(string email, string password);
         public Player GetPlayerByMemberId(int memberId);
+        public Coach? GetCoachByMemberId(int memberId);
     }
 }

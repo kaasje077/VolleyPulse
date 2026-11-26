@@ -15,21 +15,21 @@ namespace UI.Pages.Schedule
             _eventLogic = eventLogic;
         }
 
-        public List<Practice> Practices { get; private set; } = new();
-        public List<Competition> Competitions { get; private set; } = new();
+        public List<Practice> practices { get; private set; } = new();
+        public List<Competition> competitions { get; private set; } = new();
 
-        public int CurrentWeek { get; set; }
-        public int CurrentYear { get; set; }
+        public int currentWeek { get; set; }
+        public int currentYear { get; set; }
 
         public IActionResult OnGet(int? week)
         {
-            CurrentWeek = week ?? ISOWeek.GetWeekOfYear(DateTime.Today);
-            CurrentYear = ISOWeek.GetYear(DateTime.Today);
+            currentWeek = week ?? ISOWeek.GetWeekOfYear(DateTime.Today);
+            currentYear = ISOWeek.GetYear(DateTime.Today);
 
-            Practices = _eventLogic.GetAllPractices()
+            practices = _eventLogic.GetAllPractices()
             .Where(p =>
-            ISOWeek.GetWeekOfYear(p.date) == CurrentWeek &&
-            ISOWeek.GetYear(p.date) == CurrentYear)
+            ISOWeek.GetWeekOfYear(p.date) == currentWeek &&
+            ISOWeek.GetYear(p.date) == currentYear)
             .OrderBy(p => p.date)
             .ToList();
 

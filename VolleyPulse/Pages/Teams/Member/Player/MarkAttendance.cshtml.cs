@@ -10,18 +10,18 @@ namespace UI.Pages.Teams.Member.Player
     {
         private readonly IAttendanceLogic _attendanceLogic;
         private readonly IEventLogic _eventLogic;
-        private readonly IMemberLogic _loginLogic;
+        private readonly IMemberLogic _memberLogic;
 
-        public MarkAttendanceModel(IAttendanceLogic attendanceLogic, IEventLogic eventLogic, IMemberLogic loginLogic)
+        public MarkAttendanceModel(IAttendanceLogic attendanceLogic, IEventLogic eventLogic, IMemberLogic memberLogic)
         {
             _attendanceLogic = attendanceLogic;
             _eventLogic = eventLogic;
-            _loginLogic = loginLogic;
+            _memberLogic = memberLogic;
         }
 
-        public Domain.DTO_s.Practice Practice { get; private set; }
-        public Domain.DTO_s.Event Event { get; private set; }
-        public Domain.DTO_s.Attendance Attendance { get; private set; }
+        public Practice practice { get; private set; }
+        public Event Event { get; private set; }
+        public Attendance Attendance { get; private set; }
 
 
         [BindProperty(SupportsGet = true)]
@@ -31,15 +31,17 @@ namespace UI.Pages.Teams.Member.Player
         {
             int memberId = int.Parse(HttpContext.Session.GetString("MemberId"));
 
-            Domain.DTO_s.Player player = _loginLogic.GetPlayerByMemberId(memberId);
+            Domain.DTO_s.Player player = _memberLogic.GetPlayerByMemberId(memberId);
 
             Attendance attendance = new Attendance
-            {
-                timeStamp = DateTime.Now,
-                Status = Status.present,
-                PlayerID = player.id,
-                EventID = id
-            };
+            (
+                0, 
+                DateTime.Now, 
+                Status.present, 
+                player.PlayerID, 
+                id
+            );
+
             _attendanceLogic.MarkAttendance(attendance);
 
             return RedirectToPage("/Schedule/Details", new { id });
@@ -49,15 +51,16 @@ namespace UI.Pages.Teams.Member.Player
         {
             int memberId = int.Parse(HttpContext.Session.GetString("MemberId"));
 
-            Domain.DTO_s.Player player = _loginLogic.GetPlayerByMemberId(memberId);
+            Domain.DTO_s.Player player = _memberLogic.GetPlayerByMemberId(memberId);
 
             Attendance attendance = new Attendance
-            {
-                timeStamp = DateTime.Now,
-                Status = Status.absent,
-                PlayerID = player.id,
-                EventID = id
-            };
+            (
+                0, 
+                DateTime.Now, 
+                Status.absent, 
+                player.PlayerID, 
+                id
+            );
 
             _attendanceLogic.MarkAttendance(attendance);
 
@@ -66,14 +69,14 @@ namespace UI.Pages.Teams.Member.Player
 
         public IActionResult OnGet(int id)
         {
-            Practice = _eventLogic.GetPracticeById(id);
+            practice = _eventLogic.GetPracticeById(id);
 
             int memberId = int.Parse(HttpContext.Session.GetString("MemberId"));
 
-            var player = _loginLogic.GetPlayerByMemberId(memberId);
+            var player = _memberLogic.GetPlayerByMemberId(memberId);
 
             Attendance = _attendanceLogic.GetAttendanceByPlayerAndEvent(
-                player.id,
+                player.PlayerID,
                 id);
 
             return Page();

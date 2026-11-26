@@ -24,5 +24,10 @@ namespace Logic
         {
             return _repo.GetPlayerByMemberId(memberId);
         }
+
+        public Coach? GetCoachByMemberId(int memberId)
+        {
+            return _repo.GetCoachByMemberId(memberId);
+        }
     }
 }

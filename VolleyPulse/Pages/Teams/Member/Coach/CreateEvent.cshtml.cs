@@ -1,3 +1,4 @@
+using Domain.DTO_s;
 using Domain.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -8,10 +9,12 @@ namespace UI.Pages.Teams.Member.Coach
     public class CreatePracticeModel : PageModel
     {
         private readonly IEventLogic _eventLogic;
+        private readonly IMemberLogic _memberLogic;
 
-        public CreatePracticeModel(IEventLogic eventLogic)
+        public CreatePracticeModel(IEventLogic eventLogic, IMemberLogic memberLogic)
         {
             _eventLogic = eventLogic;
+            _memberLogic = memberLogic;
         }
 
         [BindProperty, Required(ErrorMessage = "Date is required.")]
@@ -36,18 +39,27 @@ namespace UI.Pages.Teams.Member.Coach
                 return Page();
             }
 
-            var NewEvent = new Domain.DTO_s.Event
+            int memberId = int.Parse(HttpContext.Session.GetString("MemberId")!);
+            Domain.DTO_s.Coach? coach = _memberLogic.GetCoachByMemberId(memberId);
+
+            if (coach == null)
             {
-                date = date!.Value,
-                startTime = startTime!.Value,
-                location = location,
-                notes = notes,
-                CoachID = int.Parse(HttpContext.Session.GetString("MemberId")!)
-            };
+                ModelState.AddModelError(string.Empty, "Your account is not registered as a coach.");
+                return Page();
+            }
+
+            var practice = new Practice(
+                id: 0,
+                date: date!.Value,
+                startTime: startTime!.Value,
+                endTime: endTime!.Value,
+                location: location,
+                notes: notes,
+                coachId: coach.CoachID);
 
             try
             {
-                _eventLogic.CreatePractice(NewEvent, endTime!.Value);
+                _eventLogic.CreatePractice(practice);
             }
             catch (Exception ex)
             {

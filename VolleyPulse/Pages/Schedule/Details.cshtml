@@ -50,7 +50,7 @@
                         <strong>@Model.Attendance.Status</strong>.
                     </div>
                 }
-                else if (eventDateTime > DateTime.Now)
+                else if (!Model.Practice.HasStarted())
                 {
                     <form method="post"
                           asp-page="/Teams/Member/Player/MarkAttendance"

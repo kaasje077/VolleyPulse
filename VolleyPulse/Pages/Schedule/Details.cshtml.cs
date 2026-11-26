@@ -40,7 +40,7 @@ namespace UI.Pages.Schedule
                 if (player != null)
                 {
                     Attendance = _attendanceLogic.GetAttendanceByPlayerAndEvent(
-                        player.id,
+                        player.PlayerID,
                         id);
                 }
             }

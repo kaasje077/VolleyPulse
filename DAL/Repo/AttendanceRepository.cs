@@ -47,14 +47,14 @@ namespace DAL.Repo
             using var reader = cmd.ExecuteReader();
             if (reader.Read())
             {
-                return new Attendance
-                {
-                    id = Convert.ToInt32(reader["id"]),
-                    timeStamp = Convert.ToDateTime(reader["timeStamp"]),
-                    Status = (Domain.Enums.Status)Convert.ToInt32(reader["status"]),
-                    PlayerID = Convert.ToInt32(reader["PlayerID"]),
-                    EventID = Convert.ToInt32(reader["EventID"])
-                };
+                return new Attendance(
+
+                    (int)reader["id"],
+                    (DateTime)reader["timeStamp"],
+                    (Domain.Enums.Status)Convert.ToInt32(reader["status"]),
+                    (int)reader["PlayerID"],
+                    (int)reader["EventID"]
+                );
             }
             return null;
         }
