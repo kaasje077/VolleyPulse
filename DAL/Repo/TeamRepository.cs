@@ -30,12 +30,10 @@ namespace DAL.Repo
             using var reader = cmd.ExecuteReader();
             while (reader.Read())
             {
-                teams.Add(new Team
-                {
-                    id = reader.GetInt32(reader.GetOrdinal("id")),
-                    name = reader.GetString(reader.GetOrdinal("name")),
-                    level = reader.GetString(reader.GetOrdinal("level"))
-                });
+                teams.Add(new Team(
+                    reader.GetInt32(reader.GetOrdinal("id")),
+                    reader.GetString(reader.GetOrdinal("name")),
+                    reader.GetString(reader.GetOrdinal("level"))));
             }
 
             return teams;

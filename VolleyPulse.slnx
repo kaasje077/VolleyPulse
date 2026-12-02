@@ -8,4 +8,7 @@
   <Folder Name="/03. DAL/">
     <Project Path="DAL/DAL.csproj" />
   </Folder>
+  <Folder Name="/04.Tests/">
+    <Project Path="04.Tests/Tests.csproj" Id="10b7fe7b-3d60-4ea7-be7f-5b76fbbf0bed" />
+  </Folder>
 </Solution>

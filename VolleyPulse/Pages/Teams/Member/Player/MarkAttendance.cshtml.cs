@@ -27,43 +27,26 @@ namespace UI.Pages.Teams.Member.Player
         [BindProperty(SupportsGet = true)]
         public int id { get; set; }
 
-        public IActionResult OnPostPresent()
+        public IActionResult OnPostPresent() => Mark(Status.present);
+        public IActionResult OnPostAbsent() => Mark(Status.absent);
+
+        public IActionResult Mark(Status status)
         {
             int memberId = int.Parse(HttpContext.Session.GetString("MemberId"));
+            var player = _memberLogic.GetPlayerByMemberId(memberId);
 
-            Logic.Models.Player player = _memberLogic.GetPlayerByMemberId(memberId);
-
-            Attendance attendance = new Attendance
-            (
-                0, 
-                DateTime.Now, 
-                Status.present, 
-                player.PlayerID, 
-                id
-            );
-
-            _attendanceLogic.MarkAttendance(attendance);
-
-            return RedirectToPage("/Schedule/Details", new { id });
-        }
-
-        public IActionResult OnPostAbsent()
-        {
-            int memberId = int.Parse(HttpContext.Session.GetString("MemberId"));
-
-            Logic.Models.Player player = _memberLogic.GetPlayerByMemberId(memberId);
-
-            Attendance attendance = new Attendance
-            (
-                0, 
-                DateTime.Now, 
-                Status.absent, 
-                player.PlayerID, 
-                id
-            );
-
-            _attendanceLogic.MarkAttendance(attendance);
-
+            if (player == null)
+            {
+                return RedirectToPage("/Schedule/Index");
+            }
+            try
+            {
+                _attendanceLogic.MarkAttendance(player.PlayerID, id, status);
+            }
+            catch (InvalidOperationException ex)
+            {
+                TempData["Error"] = ex.Message;
+            }
             return RedirectToPage("/Schedule/Details", new { id });
         }
 

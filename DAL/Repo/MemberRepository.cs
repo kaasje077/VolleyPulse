@@ -22,10 +22,10 @@ namespace DAL.Repo
             using SqlConnection conn = new SqlConnection(_connectionString);
 
             string sql = @"
-        SELECT id, name, email, passwordHash, Role
-        FROM Member
-        WHERE email = @email
-        AND passwordHash = @password";
+                SELECT id, name, email,doB, Role
+                FROM Member
+                WHERE email = @email
+                AND passwordHash = @password";
 
             SqlCommand cmd = new SqlCommand(sql, conn);
             cmd.Parameters.AddWithValue("@email", email);
@@ -33,18 +33,16 @@ namespace DAL.Repo
 
             conn.Open();
 
-            SqlDataReader reader = cmd.ExecuteReader();
+            using SqlDataReader reader = cmd.ExecuteReader();
 
             if (reader.Read())
             {
-                return new Member
-                {
-                    id = Convert.ToInt32(reader["id"]),
-                    name = reader["name"].ToString(),
-                    email = reader["email"].ToString(),
-                    passwordHash = reader["passwordHash"].ToString(),
-                    Role = (Role)Convert.ToInt32(reader["Role"])
-                };
+                return new Member(
+                    Convert.ToInt32(reader["id"]),
+                    reader["name"].ToString()!,
+                    reader["email"].ToString()!,
+                    DateOnly.FromDateTime(Convert.ToDateTime(reader["doB"])),
+                    (Role)Convert.ToInt32(reader["Role"]));
             }
 
             return null;
@@ -54,7 +52,7 @@ namespace DAL.Repo
         {
             using SqlConnection conn = new SqlConnection(_connectionString);
             string sql = @"
-            SELECT m.id, m.name, m.email, m.Role,
+            SELECT m.id, m.name, m.email, m.doB, m.Role,
                p.id AS PlayerID, p.position, p.number
             FROM Player p
             INNER JOIN Member m ON m.id = p.MemberID
@@ -68,16 +66,15 @@ namespace DAL.Repo
 
             if (reader.Read())
             {
-                return new Player
-                {
-                    id = Convert.ToInt32(reader["id"]),
-                    name = reader["name"].ToString()!,
-                    email = reader["email"].ToString()!,
-                    Role = (Role)Convert.ToInt32(reader["Role"]),
-                    PlayerID = Convert.ToInt32(reader["PlayerID"]),
-                    Position = Enum.Parse<Position>(reader["position"].ToString()!, true),
-                    number = Convert.ToInt32(reader["number"])
-                };
+                return new Player(
+                    Convert.ToInt32(reader["id"]),
+                    reader["name"].ToString()!,
+                    reader["email"].ToString()!,
+                    DateOnly.FromDateTime(Convert.ToDateTime(reader["doB"])),
+                    Convert.ToInt32(reader["PlayerID"]),
+                    Enum.Parse<Position>(reader["position"].ToString()!, true),
+                    Convert.ToInt32(reader["number"])
+                    );
             }
 
             return null;
@@ -87,7 +84,7 @@ namespace DAL.Repo
         {
             using SqlConnection conn = new SqlConnection(_connectionString);
             string sql = @"
-            SELECT m.id, m.name, m.email, m.Role,
+            SELECT m.id, m.name, m.email, m.doB, m.Role,
                c.id AS CoachID, c.contactNumber
             FROM Coach c
             INNER JOIN Member m ON m.id = c.MemberID
@@ -101,15 +98,14 @@ namespace DAL.Repo
 
             if (reader.Read())
             {
-                return new Coach
-                {
-                    id = Convert.ToInt32(reader["id"]),
-                    name = reader["name"].ToString()!,
-                    email = reader["email"].ToString()!,
-                    Role = (Role)Convert.ToInt32(reader["Role"]),
-                    CoachID = Convert.ToInt32(reader["CoachID"]),
-                    contactNumber = reader["contactNumber"] as string
-                };
+                return new Coach(
+                    Convert.ToInt32(reader["id"]),
+                    reader["name"].ToString()!,
+                    reader["email"].ToString()!,
+                    DateOnly.FromDateTime(Convert.ToDateTime(reader["doB"])),
+                    Convert.ToInt32(reader["CoachID"]),
+                    reader["contactNumber"] as string
+                    );
             }
 
             return null;

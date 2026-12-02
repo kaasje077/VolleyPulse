@@ -4,11 +4,19 @@ namespace Logic.Models
 {
     public class Member
     {
-        public int id { get; set; }
-        public string name { get; set; }
-        public string email { get; set; }
-        private DateOnly doB { get; set; }
-        public string passwordHash { get; set; }
-        public Role Role { get; set; }
+        public int id { get; private set; }
+        public string name { get; private set; }
+        public string email { get; private set; }
+        public DateOnly doB { get; private set; }
+        public Role Role { get; private set; }
+
+        public Member(int id, string name, string email, DateOnly doB, Role role)
+        {
+            this.id = id;
+            this.name = name;
+            this.email = email;
+            this.doB = doB;
+            this.Role = role;
+        }
     }
 }
