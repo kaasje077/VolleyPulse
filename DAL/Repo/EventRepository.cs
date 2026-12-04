@@ -20,8 +20,8 @@ namespace DAL.Repo
                p.EventID AS PracticeEventID, p.endTime,
                c.EventID AS CompetitionEventID, c.opponent, c.arrivalTime
         FROM Event e
-        LEFT JOIN Practice p ON p.EventID = e.id
-        LEFT JOIN Competition c ON c.EventID = e.id";
+            LEFT JOIN Practice p ON p.EventID = e.id
+            LEFT JOIN Competition c ON c.EventID = e.id";
 
         public void CreateEvent(Event newEvent)
         {
