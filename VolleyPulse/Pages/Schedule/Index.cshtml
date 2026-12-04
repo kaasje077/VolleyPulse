@@ -10,7 +10,7 @@
 
             <a asp-page="/Teams/Member/Coach/CreateEvent"
                class="btn btn-primary">
-                + Create Practice
+                + Create Event
             </a>
         </div>
     }
@@ -34,53 +34,44 @@
          
     <div class="row g-3">
 
-    @foreach (var practice in Model.practices)
-    {
-        <div class="col-md-4">
+        @foreach (var scheduledEvent in Model.scheduledEvents)
+        {
+            <div class="col-md-4">
 
-            <a asp-page="/Schedule/Details"
-               asp-route-id="@practice.id"
-               class="text-decoration-none text-dark">
+                <a asp-page="/Schedule/Details"
+                   asp-route-id="@scheduledEvent.id"
+                   class="text-decoration-none text-dark">
 
-                <div class="schedule-card shadow-sm h-100">
+                    <div class="schedule-card shadow-sm h-100">
 
-                    <div class="schedule-card-header bg-primary text-white">
-                        Practice
-                    </div>
+                        <div class="schedule-card-header bg-primary text-white">
+                            @scheduledEvent.Title
+                        </div>
 
-                    <div class="card-body">
+                        <div class="card-body">
 
-                        <h5>
-                            @practice.date.ToString("dddd")
-                        </h5>
+                            <h5>@scheduledEvent.date.ToString("dddd")</h5>
 
-                        <p class="mb-1">
-                            📅 @practice.date.ToString("dd/MM/yyyy")
-                        </p>
+                            <p class="mb-1">📅 @scheduledEvent.date.ToString("dd/MM/yyyy")</p>
 
-                        <p class="mb-1">
-                            ⏰ @practice.startTime.ToString(@"hh\:mm")
-                            -
-                            @practice.endTime.ToString(@"hh\:mm")
-                        </p>
+                            <p class="mb-1">⏰ @scheduledEvent.TimeDescription</p>
 
-                        <p class="mb-1">
-                            📍 @practice.location
-                        </p>
+                            <p class="mb-1">📍 @scheduledEvent.location</p>
 
-                        @if (!string.IsNullOrEmpty(practice.notes))
-                        {
-                                    <p>
-                                        📝 @practice.notes
-                                    </p>
-                        }
+                            @if (!string.IsNullOrEmpty(scheduledEvent.notes))
+                            {
+                                <p>📝 @scheduledEvent.notes</p>
+                            }
+
+                        </div>
 
                     </div>
 
-                </div>
+                </a>
 
-            </a>
+            </div>
+        }
 
-        </div>
-    }
+    </div>
+
 </div>

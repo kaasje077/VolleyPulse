@@ -17,14 +17,14 @@ namespace Logic
 
         public void MarkAttendance(int playerId, int eventId, Status status)
         {
-            Practice? practice = _eventLogic.GetPracticeById(eventId);
+            Event? scheduledEvent = _eventLogic.GetEventById(eventId);
 
-            if (practice == null)
+            if (scheduledEvent == null)
             {
                 throw new InvalidOperationException("This event does not exist.");
             }
 
-            if (practice.HasStarted())
+            if (scheduledEvent.HasStarted())
             {
                 throw new InvalidOperationException("Attendance can no longer be changed for this event.");
             }

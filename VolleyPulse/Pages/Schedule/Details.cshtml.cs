@@ -1,4 +1,5 @@
 using Logic.Interfaces;
+using Logic.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -17,14 +18,14 @@ namespace UI.Pages.Schedule
             _attendanceLogic = attendanceLogic;
         }
 
-        public Logic.Models.Practice Practice { get; private set; }
+        public Logic.Models.Event? scheduledEvent { get; private set; }
         public Logic.Models.Attendance Attendance { get; private set; }
 
         public IActionResult OnGet(int id)
         {
-            Practice = _eventLogic.GetPracticeById(id);
+            scheduledEvent = _eventLogic.GetEventById(id);
 
-            if (Practice == null)
+            if (scheduledEvent == null)
             {
                 return NotFound();
             }

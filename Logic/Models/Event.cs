@@ -36,5 +36,9 @@
 
             return errors;
         }
+
+        public abstract string Title { get; }
+
+        public virtual string TimeDescription => startTime.ToString(@"hh\:mm");
     }
 }

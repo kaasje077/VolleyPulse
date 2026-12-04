@@ -1,12 +1,16 @@
 ﻿@page
 @model UI.Pages.Schedule.DetailsModel
+@using Logic.Models
+@{
+    var scheduledEvent = Model.scheduledEvent!;
+}
 
 <div class="container mt-4">
 
     <div class="card shadow">
 
         <div class="schedule-card-header">
-            <h2>Event Details</h2>
+            <h2>@scheduledEvent.Title</h2>
         </div>
 
         @if (TempData["Error"] != null)
@@ -14,34 +18,45 @@
             <div class="alert alert-danger">@TempData["Error"]</div>
         }
 
-        <div class="card-body">
+        <div class="mb-3">
+            <strong>Date:</strong>
+            @scheduledEvent.date.ToString("dd/MM/yyyy")
+        </div>
 
-            <div class="mb-3">
-                <strong>Date:</strong>
-                @Model.Practice.date.ToString("dd/MM/yyyy")
-            </div>
-
+        @if (scheduledEvent is Practice practice)
+        {
             <div class="mb-3">
                 <strong>Time:</strong>
-                @Model.Practice.startTime.ToString(@"hh\:mm") - @Model.Practice.endTime.ToString(@"hh\:mm")
+                @practice.startTime.ToString(@"hh\:mm") - @practice.endTime.ToString(@"hh\:mm")
             </div>
-
+        }
+        else if (scheduledEvent is Competition competition)
+        {
             <div class="mb-3">
-                <strong>Location:</strong>
-                @Model.Practice.location
+                <strong>Opponent:</strong>
+                @competition.opponent
             </div>
+            <div class="mb-3">
+                <strong>Arrival time:</strong>
+                @competition.arrivalTime.ToString(@"hh\:mm")
+            </div>
+            <div class="mb-3">
+                <strong>Start time:</strong>
+                @competition.startTime.ToString(@"hh\:mm")
+            </div>
+        }
 
-            @if (!string.IsNullOrEmpty(Model.Practice.notes))
+        <div class="mb-3">
+            <strong>Location:</strong>
+            @scheduledEvent.location
+        </div>
+
+            @if (!string.IsNullOrEmpty(scheduledEvent.notes))
             {
                 <div class="mb-3">
                     <strong>Notes:</strong>
-                    @Model.Practice.notes
+                    @scheduledEvent.notes
                 </div>
-            }
-
-            @{
-                DateTime eventDateTime =
-                    Model.Practice.date.Date + Model.Practice.startTime;
             }
 
             <h4>Attendance</h4>
@@ -55,14 +70,14 @@
                         <strong>@Model.Attendance.Status</strong>.
                     </div>
                 }
-                else if (!Model.Practice.HasStarted())
+                else if (!scheduledEvent.HasStarted())
                 {
                     <form method="post"
                           asp-page="/Teams/Member/Player/MarkAttendance"
                           asp-page-handler="Present"
                           class="d-inline">
 
-                        <input type="hidden" name="id" value="@Model.Practice.id" />
+                        <input type="hidden" name="id" value="@scheduledEvent.id" />
 
                         <button type="submit" class="btn btn-success me-2">
                             Present
@@ -74,7 +89,7 @@
                           asp-page-handler="Absent"
                           class="d-inline">
 
-                        <input type="hidden" name="id" value="@Model.Practice.id" />
+                        <input type="hidden" name="id" value="@scheduledEvent.id" />
 
                         <button type="submit" class="btn btn-danger">
                             Absent

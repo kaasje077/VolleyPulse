@@ -15,7 +15,7 @@ namespace UI.Pages.Schedule
             _eventLogic = eventLogic;
         }
 
-        public List<Practice> practices { get; private set; } = new();
+        public List<Event> scheduledEvents { get; private set; } = new();
         public List<Competition> competitions { get; private set; } = new();
 
         public int currentWeek { get; set; }
@@ -26,7 +26,7 @@ namespace UI.Pages.Schedule
             currentWeek = week ?? ISOWeek.GetWeekOfYear(DateTime.Today);
             currentYear = ISOWeek.GetYear(DateTime.Today);
 
-            practices = _eventLogic.GetAllPractices()
+            scheduledEvents = _eventLogic.GetAllEvents()
             .Where(p =>
             ISOWeek.GetWeekOfYear(p.date) == currentWeek &&
             ISOWeek.GetYear(p.date) == currentYear)

@@ -10,6 +10,8 @@
         {
             this.teamToReferee = teamToReferee;
         }
+
+        public override string Title => "Refereeing";
     }
 }
 

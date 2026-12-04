@@ -19,8 +19,7 @@ namespace UI.Pages.Teams.Member.Player
             _memberLogic = memberLogic;
         }
 
-        public Practice practice { get; private set; }
-        public Event Event { get; private set; }
+        public Event scheduledEvents { get; private set; }
         public Attendance Attendance { get; private set; }
 
 
@@ -52,7 +51,7 @@ namespace UI.Pages.Teams.Member.Player
 
         public IActionResult OnGet(int id)
         {
-            practice = _eventLogic.GetPracticeById(id);
+            scheduledEvents = _eventLogic.GetEventById(id);
 
             int memberId = int.Parse(HttpContext.Session.GetString("MemberId"));
 

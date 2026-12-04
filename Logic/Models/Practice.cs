@@ -22,5 +22,10 @@
 
             return errors;
         }
+
+        public override string Title => "Practice";
+
+        public override string TimeDescription =>
+            startTime.ToString(@"hh\:mm") + " - " + endTime.ToString(@"hh\:mm");
     }
 }

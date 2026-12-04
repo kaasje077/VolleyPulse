@@ -13,26 +13,28 @@ namespace Logic
             _repo = repo;
         }
 
-        public void CreatePractice(Practice practice)
+        public void CreateEvent(Event newEvent)
         {
-            var errors = practice.GetErrors();
+            var errors = newEvent.GetErrors();
 
             if (errors.Count > 0)
             {
                 throw new Exception(string.Join(" ", errors));
             }
 
-            _repo.CreatePractice(practice);
+            _repo.CreateEvent(newEvent);
         }
 
-        public List<Practice> GetAllPractices()
+        public List<Event> GetAllEvents()
         {
-            return _repo.GetAllPractices();
+            return _repo.GetAllEvents();
         }
 
-        public Practice GetPracticeById(int eventId)
+        public Event? GetEventById(int eventId)
         {
-            return _repo.GetPracticeById(eventId);
+            return _repo.GetEventById(eventId);
         }
+
+
     }
 }

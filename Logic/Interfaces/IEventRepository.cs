@@ -7,9 +7,9 @@ namespace Logic.Interfaces
 {
     public interface IEventRepository
     {
-        void CreatePractice(Practice practice);
-        List<Practice> GetAllPractices();
-        Practice GetPracticeById(int eventId);
+        void CreateEvent(Event newevent);
+        List<Event> GetAllEvents();
+        Event GetEventById(int eventId);
 
     }
 }
