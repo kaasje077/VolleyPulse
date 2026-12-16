@@ -1,3 +1,4 @@
+
 using Logic.Interfaces;
 using Logic.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -20,6 +21,7 @@ namespace UI.Pages.Schedule
 
         public Logic.Models.Event? scheduledEvent { get; private set; }
         public Logic.Models.Attendance Attendance { get; private set; }
+        public List<Attendance> eventAttendances { get; set; } = new();
 
         public IActionResult OnGet(int id)
         {
@@ -31,6 +33,11 @@ namespace UI.Pages.Schedule
             }
 
             string role = HttpContext.Session.GetString("MemberRole");
+
+            if (role == "Coach")
+            {
+                eventAttendances = _attendanceLogic.GetAttendancesByEvent(id);
+            }
 
             if (role != "Coach")
             {
@@ -45,6 +52,8 @@ namespace UI.Pages.Schedule
                         id);
                 }
             }
+
+
 
             return Page();
         }

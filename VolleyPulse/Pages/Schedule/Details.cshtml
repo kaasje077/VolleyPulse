@@ -101,9 +101,24 @@
                     <div class="alert alert-secondary">
                         Attendance can no longer be adjusted for this event.
                     </div>
+
+                    @if (!Model.eventAttendances.Any())
+                    {
+                        <p class="text-muted">Nobody has marked their attendance yet.</p>
+                    }
+                    else
+                    {
+                        <ul class="list-group">
+                            @foreach (var item in Model.eventAttendances)
+                            {
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>@item.Player.name</span>
+                                    <span class="text-capitalize">@item.Status</span>
+                                </li>
+                            }
+                        </ul>
+                    }
                 }
             }
-
-        </div>
     </div>
 </div>

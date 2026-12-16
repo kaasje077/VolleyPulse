@@ -40,7 +40,7 @@ namespace UI.Pages.Teams.Member.Player
             }
             try
             {
-                _attendanceLogic.MarkAttendance(player.PlayerID, id, status);
+                _attendanceLogic.MarkAttendance(player, id, status);
             }
             catch (InvalidOperationException ex)
             {
